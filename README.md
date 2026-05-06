@@ -33,6 +33,7 @@ Representation-Learning-Project/
 │   │   ├── plots/                        # Summary plots (Dice & HD95 comparisons)
 │   │   └── plots_extended/               # Extended plots (per threshold & per prompt type)
 │   └── ...
+├── Project Report                    # Final submitted Project Report PDF
 │
 └── README.md                            # Project overview and instructions
 ```
