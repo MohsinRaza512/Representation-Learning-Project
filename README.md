@@ -33,7 +33,7 @@ Representation-Learning-Project/
 │   │   ├── plots/                        # Summary plots (Dice & HD95 comparisons)
 │   │   └── plots_extended/               # Extended plots (per threshold & per prompt type)
 │   └── ...
-├── Project Report                    # Final submitted Project Report PDF
+├── SAM-Med-Heart-Segmentation-Report.pdf  # Project report
 │
 └── README.md                            # Project overview and instructions
 ```
@@ -88,8 +88,17 @@ Results (Dice, HD95, and plots) will be saved automatically in the `results/` fo
 
 ## 📊 Key Results
 
-- **Box and Both prompts**: Achieved highest Dice scores (~0.75-0.80) after fine-tuning.  
-- **Point prompts**: Improved modestly (~0.48), but boundary precision (HD95) remained weaker.  
+Mean Dice, averaged over all test masks and thresholds in `results/prompt_type_comparison_debug/summary.csv`:
+
+| Prompt type | Original SAM-Med | Fine-tuned (best epoch) |
+|---|---|---|
+| Point | 0.178 | 0.487 |
+| Box | 0.786 | 0.825 |
+| Both | 0.760 | 0.796 |
+
+- Box prompts peaked after the first epoch and fell to 0.698 by epoch 10.
+- Training and evaluation used the same 14 images, so the scores show adaptation and not performance on new patients.
+- **Correction to the report:** the abstract and Table 1 give a lower baseline (0.57 box, 0.59 both, 0.15 point). The values above come from the raw results and match Table 2 of the report.
 - **Takeaway**: Fine-tuning improved overlap accuracy but did not consistently improve boundary stability with limited data.
 
 Plots and CSVs are available in:  
